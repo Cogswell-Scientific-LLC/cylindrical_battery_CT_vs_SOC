@@ -1,3 +1,5 @@
+import glob
+import re
 import pandas as pd
 
 
@@ -17,3 +19,11 @@ def load_and_preprocess():
     df["Dis"] = cell_sn_tuple.apply(lambda x: x[2] == 'Dis')
 
     return df
+
+
+def load_echem(type, id):
+    files = glob.glob("Data/SOC study echem/**/*.xlsx")
+    for f in files:
+        m = re.match(".*(EVE|HAKADI|SDI).*CEL0([0-9]+)", f)
+        if type == m[1] and id == int(m[2]):
+            return pd.read_excel(f, sheet_name="record")
