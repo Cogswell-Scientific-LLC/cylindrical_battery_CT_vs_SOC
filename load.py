@@ -9,6 +9,11 @@ def load_and_preprocess():
     # replace "HAKADI-11-0-SOC"
     cell_sn = df["cell_sn"].replace({"HAKADI-11-0-SOC": "HAKADI-0-SOC-11"})
 
+    # swap EVE-95-Dis-SOC-176 and EVE-95-Dis-SOC-175
+    cell_sn = cell_sn.replace("EVE-95-Dis-SOC-175", "EVE-95-Dis-SOC-175-old")
+    cell_sn = cell_sn.replace("EVE-95-Dis-SOC-176", "EVE-95-Dis-SOC-175")
+    cell_sn = cell_sn.replace("EVE-95-Dis-SOC-175-old", "EVE-95-Dis-SOC-176")
+
     # Split on dashes
     cell_sn_tuple = cell_sn.apply(lambda x: x.split("-"))
 
