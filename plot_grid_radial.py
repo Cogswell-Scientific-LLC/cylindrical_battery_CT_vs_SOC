@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 
 from load import load_and_preprocess
-from plots import plot_vs_SOC, plot_vs_position
+from plots import plot_vs_SOC, plot_vs_position, common_ylim
 
 df = load_and_preprocess()
 
@@ -28,6 +28,12 @@ for k, grp_df in df.groupby(["Type", "ID"]):
         j = j + 1
     i = i + 1
     j = 0
+
+# Set standard ylim
+for j in range(cols):
+    for i in [0, 2, 4]:
+        common_ylim([ax[i][j], ax[i+1][j]])
+
 plt.tight_layout()
 plt.savefig("grid_plot_vs_SOC.svg")
 plt.close()
@@ -47,6 +53,12 @@ for k, grp_df in df.groupby(["Type", "ID"]):
         j = j + 1
     i = i + 1
     j = 0
+
+# Set standard ylim
+for j in range(cols):
+    for i in [0, 2, 4]:
+        common_ylim([ax[i][j], ax[i+1][j]])
+
 plt.tight_layout()
 plt.savefig("grid_plot_vs_position.svg")
 plt.close()

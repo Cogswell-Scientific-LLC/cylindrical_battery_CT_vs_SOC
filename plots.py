@@ -39,3 +39,19 @@ def plot_vs_position(cell_df, ax, feature="Core area", SOC=50):
     ax.set_xlabel("Position (mm)")
     ax.set_ylabel(feature)
     ax.legend()
+
+
+def common_ylim(axs):
+    """
+    Set ylim for a list of axes to be the min and max of all the axes.
+    """
+    min, max = axs[0].get_ylim()
+    for ax in axs[1:]:
+        ylim = ax.get_ylim()
+        if ylim[0] < min:
+            min = ylim[0]
+        if ylim[1] > max:
+            max = ylim[1]
+
+    for ax in axs:
+        ax.set_ylim((min, max))
