@@ -13,17 +13,33 @@ def load_and_preprocess():
     cell_sn = cell_sn.replace("EVE-95-Dis-SOC-175", "EVE-95-Dis-SOC-175-old")
     cell_sn = cell_sn.replace("EVE-95-Dis-SOC-176", "EVE-95-Dis-SOC-175")
     cell_sn = cell_sn.replace("EVE-95-Dis-SOC-175-old", "EVE-95-Dis-SOC-176")
+    df["cell_sn"] = cell_sn
 
+    _preprocess(df)
+    return df
+
+
+def load_and_preprocess_axial():
+    df = pd.read_csv("Data/glimpse_inspection_data_2025-04-19-141433.csv")
+    df = df.loc[:, ["metric", "sn", "mean", "median", "min", "max"]]
+    df.rename(columns={"sn": "cell_sn"}, inplace=True)
+    _preprocess(df)
+
+    # Remove HAKADI
+    df = df[df["Type"] != "HAKADI"]
+
+    return df
+
+
+def _preprocess(df):
     # Split on dashes
-    cell_sn_tuple = cell_sn.apply(lambda x: x.split("-"))
+    cell_sn_tuple = df["cell_sn"].apply(lambda x: x.split("-"))
 
     # Define new fields
     df["Type"] = cell_sn_tuple.apply(lambda x: x[0])
     df["ID"] = cell_sn_tuple.apply(lambda x: x[-1]).astype(int)
     df["SOC"] = cell_sn_tuple.apply(lambda x: x[1]).astype(int)
     df["Dis"] = cell_sn_tuple.apply(lambda x: x[2] == 'Dis')
-
-    return df
 
 
 def load_echem(type, id):
