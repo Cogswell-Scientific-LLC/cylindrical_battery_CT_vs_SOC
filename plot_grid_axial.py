@@ -43,7 +43,10 @@ for q in ["mean", "median", "min", "max"]:
     for j in range(cols):
         for i in range(rows):
             ymin, ymax = ax[i][j].get_ylim()
-            ax[i][j].set_ylim(0.99*ymin, 1.01*ymax)
+            if j == cols-1:
+                ax[i][j].set_ylim(ymin - 0.1, ymax + 0.1)
+            else:
+                ax[i][j].set_ylim(0.99*ymin, 1.01*ymax)
 
     plt.tight_layout()
     plt.savefig(f"grid_plot_axial_{q}_vs_SOC.svg")
