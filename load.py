@@ -41,6 +41,9 @@ def _preprocess(df):
     df["SOC"] = cell_sn_tuple.apply(lambda x: x[1]).astype(int)
     df["Dis"] = cell_sn_tuple.apply(lambda x: x[2] == 'Dis')
 
+    # Discharge SOC needs to be switched to 100-SOC
+    df["SOC"] = df["SOC"].where(df["Dis"]==False, 100-df["SOC"])
+
 
 def load_echem(type, id):
     files = glob.glob("Data/SOC study echem/**/*.xlsx")
