@@ -41,6 +41,21 @@ def plot_vs_position(cell_df, ax, feature="Core area", SOC=50):
     ax.legend()
 
 
+def make_monotonic_increasing(x):
+    dx = x.diff()
+    return dx.where(dx > 0, 0).cumsum()
+
+
+def plot_V_vs_capacity(df, ax):
+    capacity = make_monotonic_increasing(df["Capacity(Ah)"])
+    voltage = df["Voltage(V)"]
+    mask = voltage > 2
+
+    ax.plot(capacity[mask], voltage[mask])
+    ax.set_xlabel("Capacity (Ah)")
+    ax.set_ylabel("Voltage (V)")
+
+
 def common_ylim(axs):
     """
     Set ylim for a list of axes to be the min and max of all the axes.
