@@ -46,8 +46,17 @@ def _preprocess(df):
 
 
 def load_echem(type, id):
+    # Mapping from portal id to cycling id
+    id_map = {
+        175: 175,
+        176: 176,
+        10: 173,
+        11: 174,
+        397: 177,
+        398: 178,
+    }
     files = glob.glob("Data/SOC study echem/**/*.xlsx")
     for f in files:
         m = re.match(".*(EVE|HAKADI|SDI).*CEL0([0-9]+)", f)
-        if type == m[1] and id == int(m[2]):
+        if type == m[1] and id_map[id] == int(m[2]):
             return pd.read_excel(f, sheet_name="record")
