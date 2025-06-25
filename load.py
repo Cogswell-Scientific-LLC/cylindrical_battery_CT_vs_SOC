@@ -41,6 +41,10 @@ def _preprocess(df):
     df["SOC"] = cell_sn_tuple.apply(lambda x: x[1]).astype(int)
     df["Dis"] = cell_sn_tuple.apply(lambda x: x[2] == 'Dis')
 
+    # SDI and HAKADI cells begin charging at SOC 10
+    mask = (df["Type"].isin(["SDI", "HAKADI"])) & (df["Dis"] == False)
+    df.loc[mask, "SOC"] += 10
+
     # Discharge SOC needs to be switched to 100-SOC
     df["SOC"] = df["SOC"].where(df["Dis"]==False, 100-df["SOC"])
 
