@@ -20,7 +20,7 @@ Z_chg = np.reshape(chg_df["value"], (Nx, Ny))
 Z_dch = np.reshape(dch_df["value"], (Nx, Ny))
 
 fig, ax = plt.subplots()
-pos = ax.pcolormesh(X, Y, Z_chg - Z_dch, edgecolor="face")
+pos = ax.pcolormesh(X, Y, Z_chg - Z_dch, cmap="plasma", edgecolor="face")
 ax.set_title(r"$\Delta$ core area (charge - discharge)")
 ax.set_xlabel("SOC")
 ax.set_ylabel("Position (mm)")
