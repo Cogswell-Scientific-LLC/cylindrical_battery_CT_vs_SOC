@@ -90,6 +90,6 @@ for idx, row_df in chg_df.iterrows():
     ax.plot(-df["theta"]*180/np.pi, 16.4e-3*df["r"], color=cmap(row_df['SOC']/100))
 ax.set_xlabel("Theta (deg)")
 ax.set_ylabel("Radius (mm)")
-fig.colorbar(plt.cm.ScalarMappable(norm=Normalize(0, 100), cmap=cmap), ax=ax, label="SOC")
+fig.colorbar(plt.cm.ScalarMappable(norm=Normalize(0, 100), cmap=cmap), ax=ax, label="SOC (%)")
 plt.tight_layout()
 plt.savefig("SDI-397-polar-optimized.svg")

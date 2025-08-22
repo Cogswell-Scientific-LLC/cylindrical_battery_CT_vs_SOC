@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 
 from load import load_and_preprocess
-from plots import plot_vs_SOC, plot_vs_position, common_ylim
+from plots import plot_vs_SOC, plot_vs_position, common_ylim, feature_to_label
 
 df = load_and_preprocess()
 
@@ -22,7 +22,7 @@ for k, grp_df in df.groupby(["Type", "ID"]):
             ax[i][j].set_xlabel("")
         ax[i][j].set_ylabel("")
         if i == 0:
-            ax[i][j].set_title(f, size="x-large")
+            ax[i][j].set_title(feature_to_label(f), size="x-large")
         if j == 0:
             ax[i][j].set_ylabel(f"{k[0]}-{k[1]}", rotation="horizontal", ha="right", size="x-large")
         j = j + 1
@@ -47,7 +47,7 @@ for k, grp_df in df.groupby(["Type", "ID"]):
             ax[i][j].set_xlabel("")
         ax[i][j].set_ylabel("")
         if i == 0:
-            ax[i][j].set_title(f, size="x-large")
+            ax[i][j].set_title(feature_to_label(f), size="x-large")
         if j == 0:
             ax[i][j].set_ylabel(f"{k[0]}-{k[1]}", rotation="horizontal", ha="right", size="x-large")
         j = j + 1

@@ -37,7 +37,7 @@ ax[0].set_xlabel("")
 cnt = ax[1].tricontourf(X, Y, Z, levels=50)
 cnt.set_edgecolor("face")
 ax[1].set_ylim(top=61)
-ax[1].set_xlabel("SOC")
+ax[1].set_xlabel("SOC (%)")
 ax[1].set_ylabel("Position (mm)")
 
 # Set tick labels on the x-axis

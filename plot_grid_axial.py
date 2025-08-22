@@ -17,7 +17,7 @@ def plot_axial_vs_SOC(cell_df, ax, feature, quantity="mean"):
 
     ax.plot(chg_df["SOC"], chg_df[quantity], ".-", label="Charge")
     ax.plot(dchg_df["SOC"], dchg_df[quantity], ".-", label="Discharge")
-    ax.set_xlabel("SOC")
+    ax.set_xlabel("SOC (%)")
     ax.set_ylabel(feature)
     ax.legend()
 

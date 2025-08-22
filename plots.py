@@ -9,8 +9,8 @@ def plot_mean_vs_SOC(cell_df, ax, feature="Core area"):
     ax.plot(chg_df.index, chg_df, ".-", label="Charge")
     ax.plot(dchg_df.index, dchg_df, ".-", label="Discharge")
 
-    ax.set_xlabel("SOC")
-    ax.set_ylabel(feature)
+    ax.set_xlabel("SOC (%)")
+    ax.set_ylabel(feature_to_label(feature))
 
 
 def plot_vs_SOC(cell_df, ax, feature="Core area", position=32):
@@ -22,8 +22,8 @@ def plot_vs_SOC(cell_df, ax, feature="Core area", position=32):
 
     ax.plot(chg_df["SOC"], chg_df["value"], ".-", label="Charge")
     ax.plot(dchg_df["SOC"], dchg_df["value"], ".-", label="Discharge")
-    ax.set_xlabel("SOC")
-    ax.set_ylabel(feature)
+    ax.set_xlabel("SOC (%)")
+    ax.set_ylabel(feature_to_label(feature))
     ax.legend()
 
 
@@ -37,7 +37,7 @@ def plot_vs_position(cell_df, ax, feature="Core area", SOC=50):
     ax.plot(chg_df["position"], chg_df["value"], ".-", label="Charge")
     ax.plot(dchg_df["position"], dchg_df["value"], ".-", label="Discharge")
     ax.set_xlabel("Position (mm)")
-    ax.set_ylabel(feature)
+    ax.set_ylabel(feature_to_label(feature))
     ax.legend()
 
 
@@ -70,3 +70,19 @@ def common_ylim(axs):
 
     for ax in axs:
         ax.set_ylim((min, max))
+
+
+def feature_to_label(feature):
+    label_dict = {
+        "Mean can inner diameter (ID)": "Mean can inner diameter (mm)",
+        "Mean can outer diameter (OD)": "Mean can outer diameter (mm)",
+        "Core area": r"Core area (mm$^2$)",
+        "can eccentricity": "Can eccentricity (%)",
+        "can denting max": "Can denting max",
+        "core_concentricity": "Core concentricity",
+    }
+
+    try:
+        return label_dict[feature]
+    except KeyError:
+        return feature
